@@ -1,0 +1,10 @@
+[project]
+name = "triage-bot-v0"
+version = "0.1.0"
+description = "Chapters 2-3: the bad version, on purpose"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic-ai-slim[anthropic]==2.77.0",
+    "httpx>=0.28,<1",
+    "python-dotenv>=1.0,<2",
+]

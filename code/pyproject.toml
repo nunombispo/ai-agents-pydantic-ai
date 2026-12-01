@@ -1,0 +1,22 @@
+[project]
+name = "triage-bot"
+version = "1.0.0"
+description = "Companion code for Production AI Agents with Pydantic AI"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic-ai-slim[anthropic,voyageai,logfire]==2.77.0",
+    "pydantic-evals==2.77.0",
+    "httpx>=0.28,<1",
+    "python-dotenv>=1.0,<2",
+]
+
+[dependency-groups]
+webhook = [
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+]
+dev = [
+    "pytest>=8",
+    "pytest-asyncio>=0.26",
+    "fastapi>=0.115",
+]

@@ -1,0 +1,369 @@
+{
+  "repo_labels": ["bug", "feature-request", "question", "duplicate", "spam"],
+  "issues": [
+    {
+      "id": "gray-zone-validator-inheritance",
+      "title": "model_validator runs twice when using inheritance",
+      "body": "I have a base class with a `@model_validator(mode='after')` and a subclass. When I instantiate the subclass, the validator appears to run twice. Is this expected behavior? Here's a minimal reproduction:\n\n```python\nfrom pydantic import BaseModel, model_validator\n\nclass Base(BaseModel):\n    @model_validator(mode='after')\n    def check_base(self):\n        print('base')\n        return self\n\nclass Child(Base):\n    x: int\n\nChild(x=1)\n```\n\nOutput prints `base` twice. Bug or documented behavior?",
+      "labels": ["question"],
+      "state": "closed",
+      "notes": "Gray zone (cf. pydantic/pydantic#11187). Looks like a bug report; human label is question."
+    },
+    {
+      "id": "bug-segfault-large-nested",
+      "title": "Segfault when validating deeply nested model (>200 levels)",
+      "body": "Python 3.12, pydantic 2.7. Validating a recursive model with depth 250 causes a segfault (exit 139). Reproducer attached. Works fine at depth 100.",
+      "labels": ["bug"],
+      "state": "closed"
+    },
+    {
+      "id": "bug-wrong-error-loc",
+      "title": "ValidationError loc points to wrong field for nested Union failure",
+      "body": "When a nested Union fails, the error location is the parent field instead of the inner key. Minimal example in gist link. Expected loc `('items', 0, 'id')`, got `('items',)`.",
+      "labels": ["bug"],
+      "state": "closed"
+    },
+    {
+      "id": "bug-json-schema-ref-loop",
+      "title": "model_json_schema() infinite loop on circular model reference",
+      "body": "Two models reference each other. Calling `model_json_schema()` on either hangs. Should either error clearly or emit `$ref` schema.",
+      "labels": ["bug"],
+      "state": "closed"
+    },
+    {
+      "id": "bug-datetime-tz-stripped",
+      "title": "Timezone silently stripped from aware datetime on serialize",
+      "body": "Field typed `datetime`. Input `2024-01-01T00:00:00+05:00` serializes to UTC without warning. Docs say tz-aware is preserved.",
+      "labels": ["bug"],
+      "state": "closed"
+    },
+    {
+      "id": "bug-field-validator-order",
+      "title": "field_validator order differs between model_rebuild and fresh import",
+      "body": "Two `@field_validator` decorators on one field run in different order after `model_rebuild()` vs cold import. Breaks side-effect validators.",
+      "labels": ["bug"],
+      "state": "closed"
+    },
+    {
+      "id": "bug-missing-required-key-message",
+      "title": "Missing required field error omits field name in v2",
+      "body": "Model with required `email: str`. Empty dict gives generic 'Field required' without naming `email`. Regression from v1.",
+      "labels": ["bug"],
+      "state": "closed"
+    },
+    {
+      "id": "bug-computed-field-cache",
+      "title": "@computed_field cache not invalidated after model_copy(update=...)",
+      "body": "Computed field cached value stale after `model_copy(update={'x': 2})`. Second access returns old computed result.",
+      "labels": ["bug"],
+      "state": "closed"
+    },
+    {
+      "id": "bug-generic-alias-crash",
+      "title": "TypeAdapter fails on PEP 695 generic class at runtime",
+      "body": "`TypeAdapter(MyGeneric[int])` raises `PydanticSchemaGenerationError` but `MyGeneric[int]` validates fine as a field annotation.",
+      "labels": ["bug"],
+      "state": "closed"
+    },
+    {
+      "id": "bug-validate-json-surrogate",
+      "title": "validate_json accepts invalid UTF-16 surrogate sequences",
+      "body": "JSON string with lone surrogate passes validation then crashes on `.model_dump_json()`. Should reject at parse.",
+      "labels": ["bug"],
+      "state": "closed"
+    },
+    {
+      "id": "feat-export-openapi-tags",
+      "title": "Add tags and operationId to exported OpenAPI from FastAPI models",
+      "body": "Would like `model_json_schema()` to accept optional `operation_id` and `tags` for OpenAPI generation. Use case: auto-generate client SDK from shared models.",
+      "labels": ["feature-request"],
+      "state": "closed"
+    },
+    {
+      "id": "feat-partial-update-helper",
+      "title": "Official helper for PATCH-style partial validation",
+      "body": "Common pattern: all fields optional for update payloads. Request a first-class `PartialModel` helper or decorator instead of duplicating Optional wrappers.",
+      "labels": ["feature-request"],
+      "state": "closed"
+    },
+    {
+      "id": "feat-json-schema-examples",
+      "title": "Include field examples in JSON Schema output",
+      "body": "Support `Field(json_schema_extra={'examples': [...]})` propagating to OpenAPI examples block.",
+      "labels": ["feature-request"],
+      "state": "closed"
+    },
+    {
+      "id": "feat-validator-skip-none",
+      "title": "Option to skip field_validator when value is None on optional fields",
+      "body": "Optional fields still run validators on explicit `None`. Want `skip_on_none=True` flag on validator decorator.",
+      "labels": ["feature-request"],
+      "state": "closed"
+    },
+    {
+      "id": "feat-cli-codegen",
+      "title": "CLI to generate TypeScript types from models",
+      "body": "Similar to datamodel-code-generator but pydantic-native. `pydantic export-ts src/models.py`.",
+      "labels": ["feature-request"],
+      "state": "closed"
+    },
+    {
+      "id": "feat-discriminated-union-missing",
+      "title": "Better error when discriminated union tag is missing",
+      "body": "When discriminator field absent, error lists all union members. Request single message: 'missing discriminator field `type`'.",
+      "labels": ["feature-request"],
+      "state": "closed"
+    },
+    {
+      "id": "feat-serialize-by-alias-default",
+      "title": "Global setting for serialize_by_alias default",
+      "body": "We use aliases everywhere for camelCase API. Per-call `by_alias=True` is error-prone. Want model_config default.",
+      "labels": ["feature-request"],
+      "state": "closed"
+    },
+    {
+      "id": "feat-custom-error-template",
+      "title": "Customizable ValidationError message templates per model",
+      "body": "Localization requirement: override default 'Input should be a valid string' with templated messages per field.",
+      "labels": ["feature-request"],
+      "state": "closed"
+    },
+    {
+      "id": "feat-retry-validation-hook",
+      "title": "Hook to coerce then re-validate on soft failures",
+      "body": "Parse leniently (trim strings) before hard validation. Request documented pattern or built-in `coerce=True` mode.",
+      "labels": ["feature-request"],
+      "state": "closed"
+    },
+    {
+      "id": "feat-mypy-plugin-strict",
+      "title": "Stricter mypy plugin mode for required vs optional",
+      "body": "Plugin should flag accessing optional field without None check when strict mode enabled.",
+      "labels": ["feature-request"],
+      "state": "closed"
+    },
+    {
+      "id": "q-how-serialization-mode",
+      "title": "How do I serialize with aliases but validate without them?",
+      "body": "API uses camelCase externally, snake_case internally. What's the recommended v2 pattern for alias on serialize only?",
+      "labels": ["question"],
+      "state": "closed"
+    },
+    {
+      "id": "q-field-vs-model-validator",
+      "title": "When should I use field_validator vs model_validator?",
+      "body": "Docs explain both but not decision criteria. Cross-field rule on two optional fields — which hook?",
+      "labels": ["question"],
+      "state": "closed"
+    },
+    {
+      "id": "q-typeadapter-vs-basemodel",
+      "title": "TypeAdapter vs BaseModel for validating a list of dicts?",
+      "body": "Incoming webhook payload is `list[dict]`. Should I wrap in a model or use `TypeAdapter(list[Item])`?",
+      "labels": ["question"],
+      "state": "closed"
+    },
+    {
+      "id": "q-json-schema-draft",
+      "title": "Which JSON Schema draft does model_json_schema emit?",
+      "body": "Integrating with tool expecting draft-04. Default output schema version unclear from docs.",
+      "labels": ["question"],
+      "state": "closed"
+    },
+    {
+      "id": "q-config-vs-field",
+      "title": "model_config extra='forbid' vs Field on every attribute?",
+      "body": "Want to reject unknown keys. Is global forbid enough or do I need per-field validation?",
+      "labels": ["question"],
+      "state": "closed"
+    },
+    {
+      "id": "q-async-validator",
+      "title": "Are async field validators supported?",
+      "body": "Need to call HTTP API inside validator. `@field_validator` async def fails. Supported pattern?",
+      "labels": ["question"],
+      "state": "closed"
+    },
+    {
+      "id": "q-inheritance-generic",
+      "title": "Best practice for generic BaseModel subclasses?",
+      "body": "Generic model `class Page[T](BaseModel)` — examples sparse. How to constrain T?",
+      "labels": ["question"],
+      "state": "closed"
+    },
+    {
+      "id": "q-migration-v1-wrap",
+      "title": "Migrating `@validator` with `always=True` to v2?",
+      "body": "v1 validator ran even when field missing. Equivalent v2 `@field_validator` mode?",
+      "labels": ["question"],
+      "state": "closed"
+    },
+    {
+      "id": "gray-zone-performance-regression",
+      "title": "Validation 3x slower after upgrade — is this a bug?",
+      "body": "Upgraded 2.5 → 2.7. Benchmark script shows 3x slower `model_validate` on 10k rows. Same hardware. Attached flamegraph. Is this expected or should I file a perf bug?",
+      "labels": ["question"],
+      "state": "closed",
+      "notes": "Gray zone: performance report could be bug or question."
+    },
+    {
+      "id": "gray-zone-docs-mismatch",
+      "title": "Behavior differs from documentation for validate_assignment",
+      "body": "Docs say assignment validates. Setting attribute on frozen model raises ValidationError but value still changes in `__dict__`. Documentation bug or implementation bug?",
+      "labels": ["question"],
+      "state": "closed",
+      "notes": "Gray zone: docs vs code."
+    },
+    {
+      "id": "dup-original-trailing-comma",
+      "title": "Cannot parse JSON with trailing comma in strict mode",
+      "body": "Input `{\"a\": 1,}` fails validation. Standard JSON forbids trailing comma. Need opt-in lenient JSON mode.",
+      "labels": ["bug"],
+      "state": "closed",
+      "notes": "Original for duplicate pair."
+    },
+    {
+      "id": "dup-trailing-comma-report",
+      "title": "JSON parsing fails on trailing comma",
+      "body": "Our API sends `{\"a\": 1,}` and pydantic rejects it. Same as other reports about trailing commas.",
+      "labels": ["duplicate"],
+      "state": "closed",
+      "notes": "Duplicate of dup-original-trailing-comma."
+    },
+    {
+      "id": "dup-original-email-format",
+      "title": "EmailStr rejects plus-addressing with unicode local part",
+      "body": "Email `user+tag@example.com` works but `üser@example.com` fails EmailStr. RFC compliance question.",
+      "labels": ["bug"],
+      "state": "closed",
+      "notes": "Original for duplicate pair."
+    },
+    {
+      "id": "dup-email-unicode",
+      "title": "EmailStr validation fails for IDN email addresses",
+      "body": "Internationalized email rejected. Related to existing EmailStr threads.",
+      "labels": ["duplicate"],
+      "state": "closed",
+      "notes": "Duplicate of dup-original-email-format."
+    },
+    {
+      "id": "dup-original-uuid-version",
+      "title": "UUID4 field accepts UUID1 values without error",
+      "body": "Field annotated `UUID4` validates `550e8400-e29b-11d4-a716-446655440000` (v1). Should reject non-v4.",
+      "labels": ["bug"],
+      "state": "closed",
+      "notes": "Original for duplicate pair."
+    },
+    {
+      "id": "dup-uuid-version-again",
+      "title": "UUID4 doesn't enforce version nibble",
+      "body": "Same as #dup-original-uuid-version — v1 UUID passes UUID4 check.",
+      "labels": ["duplicate"],
+      "state": "closed",
+      "notes": "Duplicate of dup-original-uuid-version."
+    },
+    {
+      "id": "spam-crypto-promo",
+      "title": "🚀 Integrate Web3 validation for your models!!!",
+      "body": "Check out CryptoValidate token. Best validator for pydantic. DM for partnership. [link removed]",
+      "labels": ["spam"],
+      "state": "closed"
+    },
+    {
+      "id": "spam-seo-backlink",
+      "title": "Great article",
+      "body": "Nice project. Visit my casino review site for unrelated content. [spam link]",
+      "labels": ["spam"],
+      "state": "closed"
+    },
+    {
+      "id": "spam-hiring",
+      "title": "We are hiring senior pydantic engineers $500k",
+      "body": "Unsolicited recruiting blast. Not an issue with the library.",
+      "labels": ["spam"],
+      "state": "closed"
+    },
+    {
+      "id": "spam-empty-promo",
+      "title": "Buy followers",
+      "body": "cheap followers fast delivery",
+      "labels": ["spam"],
+      "state": "closed"
+    },
+    {
+      "id": "spam-test123",
+      "title": "test",
+      "body": "asdfasdf",
+      "labels": ["spam"],
+      "state": "closed"
+    },
+    {
+      "id": "bug-frozen-model-hash",
+      "title": "Frozen model __hash__ changes after model_dump and validate",
+      "body": "Round-trip changes hash for equal models. Breaks use as dict key.",
+      "labels": ["bug"],
+      "state": "closed"
+    },
+    {
+      "id": "bug-root-validator-missing",
+      "title": "model_validator mode=before not called on subclass-only fields",
+      "body": "Parent before validator skipped when only child adds fields. Order bug.",
+      "labels": ["bug"],
+      "state": "closed"
+    },
+    {
+      "id": "feat-from-orm-lazy",
+      "title": "Lazy loading support in model_validate from ORM",
+      "body": "SQLAlchemy lazy relations trigger N+1. Want official guidance or plugin for deferred loading.",
+      "labels": ["feature-request"],
+      "state": "closed"
+    },
+    {
+      "id": "q-settings-env-nested",
+      "title": "Nested env vars for BaseSettings with delimiter?",
+      "body": "How to map `SUB__FIELD=1` to nested settings model?",
+      "labels": ["question"],
+      "state": "closed"
+    },
+    {
+      "id": "retrieval-anchor-nested-validation",
+      "title": "ValidationError loc wrong for deeply nested list of models",
+      "body": "Error path wrong when validating `list[Outer]` where Outer contains list[Inner]. Same class of bug as loc issues in nested structures.",
+      "labels": ["bug"],
+      "state": "closed",
+      "notes": "Retrieval neighbor for bug-wrong-error-loc."
+    },
+    {
+      "id": "retrieval-anchor-union-nested",
+      "title": "Union validation error unclear for nested dict payload",
+      "body": "Union of two models fails with long union error. Nested dict key wrong but message doesn't identify which arm failed.",
+      "labels": ["bug"],
+      "state": "closed",
+      "notes": "Retrieval neighbor for bug-wrong-error-loc."
+    },
+    {
+      "id": "retrieval-anchor-inheritance-validators",
+      "title": "Subclass model_validator not invoked when using generic base",
+      "body": "Generic base class validator behavior with inheritance unclear. Related to validator inheritance confusion.",
+      "labels": ["question"],
+      "state": "closed",
+      "notes": "Retrieval neighbor for gray-zone-validator-inheritance."
+    },
+    {
+      "id": "feat-docs-openapi-example",
+      "title": "Document OpenAPI export workflow end-to-end",
+      "body": "Request tutorial: models → JSON Schema → OpenAPI → client. Overlaps with feat-export-openapi-tags.",
+      "labels": ["feature-request"],
+      "state": "closed",
+      "notes": "Retrieval neighbor for feat-export-openapi-tags."
+    },
+    {
+      "id": "gray-zone-optional-required",
+      "title": "Field marked optional still required at runtime?",
+      "body": "Type is `str | None = None` but validation fails when key omitted entirely. Is this a bug or do I need a different annotation?",
+      "labels": ["question"],
+      "state": "closed",
+      "notes": "Gray zone: often user error, sometimes bug."
+    }
+  ]
+}

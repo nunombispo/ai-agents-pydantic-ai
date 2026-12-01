@@ -1,0 +1,14 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+triage-log.jsonl
+issue-index.json
+.last_run
+.last_run.tmp
+.poll.lock
+pending/
+deliveries.db
+KILL_SWITCH
+evals/last_report.json

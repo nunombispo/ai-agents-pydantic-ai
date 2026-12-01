@@ -1,0 +1,35 @@
+{
+  "description": "Retrieval golden set for chapter 5. Each query issue should retrieve its similar issues.",
+  "pairs": [
+    {
+      "query_id": "dup-trailing-comma-report",
+      "similar_ids": ["dup-original-trailing-comma"],
+      "note": "Duplicate detection: same trailing-comma report."
+    },
+    {
+      "query_id": "dup-email-unicode",
+      "similar_ids": ["dup-original-email-format"],
+      "note": "Duplicate detection: IDN / EmailStr thread."
+    },
+    {
+      "query_id": "dup-uuid-version-again",
+      "similar_ids": ["dup-original-uuid-version"],
+      "note": "Duplicate detection: UUID4 version nibble."
+    },
+    {
+      "query_id": "bug-wrong-error-loc",
+      "similar_ids": ["retrieval-anchor-nested-validation", "retrieval-anchor-union-nested"],
+      "note": "Nested validation error location cluster."
+    },
+    {
+      "query_id": "gray-zone-validator-inheritance",
+      "similar_ids": ["retrieval-anchor-inheritance-validators"],
+      "note": "Inheritance + validator behavior cluster."
+    },
+    {
+      "query_id": "feat-export-openapi-tags",
+      "similar_ids": ["feat-docs-openapi-example"],
+      "note": "OpenAPI documentation / export cluster."
+    }
+  ]
+}
